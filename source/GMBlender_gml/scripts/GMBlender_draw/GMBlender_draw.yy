@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMBlender_draw",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMBlender_draw",
+  "parent":{"name":"GMBlender","path":"folders/GMBlender.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

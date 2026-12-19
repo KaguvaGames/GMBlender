@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_blender_skinned",
+  "name":"sh_blender_skinned",
+  "parent":{"name":"GMBlender","path":"folders/GMBlender.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}
