@@ -126,3 +126,8 @@ objects at once takes Blender 12 ms a step. The game's longest frame was 69 ms.
 ## Tests
 
 [docs/TESTING.md](docs/TESTING.md) says how to run them, and what still needs a person.
+
+## Support
+
+GMBlender is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
