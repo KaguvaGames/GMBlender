@@ -92,7 +92,8 @@ compared with Blender's own render. All results are from 2026-12-18.
 | macOS (Apple silicon) | 142 passed, 0 failed | The same |
 | Linux (Ubuntu 24.04) | 144 passed, 0 failed | The same across a real network, paired by code. In a VirtualBox machine with the software renderer; never on a Linux computer with a graphics card |
 | Browser (HTML5) | 142 passed, 0 failed | Edge without a window, with smaller loads |
-| Android | 142 passed, 0 failed | Android 15 emulator, with smaller loads. **No real phone** |
+| Android | 142 passed, 0 failed | Android 15 emulator, with smaller loads |
+| Pixel 9 (Android 17) | 5 checks passed, 0 failed | A real phone, the saved scene only (2026-12-22): the island from `island.glb` + `island.json` and the little game, without Blender. All 81 objects, upright, a tap reaches its spot, 59 fps in 2424 x 1080. The live link from Blender never ran on a real Android phone |
 | iPhone 13 | 144 passed, 0 failed | A real phone, with Blender on a Mac in the same home network, paired by code; smaller loads |
 | The add-on in Blender without a window | 153 passed, 0 failed | Windows |
 | The add-on in Blender with a window | 33 passed, 0 failed | Windows, with simulated keys and a real game connected; after the last change again without a game (30 passed, 0 failed). Not on macOS or Linux |
@@ -101,13 +102,13 @@ compared with Blender's own render. All results are from 2026-12-18.
 Pictures: the average difference from Blender's render is 1.2% or less. Larger ones: a scene lit only by the sky (4.4%) and the sample island (3.7%),
 because Blender shades by how much sky each spot sees and the game does not, and 3000 small stones (2.4%).
 
-The demo's pages were also walked through and looked at on Windows, macOS, Linux, in the browser, on the Android emulator and on the iPhone: the
+The demo's pages were also walked through and looked at on Windows, macOS, Linux, in the browser, on the Android emulator, on the iPhone and on the Pixel 9 (saved scene and little game only): the
 saved scene, the little game and the live page (this one not connected on Linux and in the browser). The iPhone 13 draws the sample island at 57 to 59 fps in 2532 x 1170.
 
 Speed on an Apple silicon Mac: a mesh of 1 million triangles (156 MB) is in the game after 3.5 s, and 3000 new objects after 0.2 s. Moving 3000
 objects at once takes Blender 12 ms a step. The game's longest frame was 69 ms.
 
-**Nobody has tried yet:** a person working with it on a real scene, a real Android phone, and a browser on another computer than Blender's.
+**Nobody has tried yet:** a person working with it on a real scene, the live link on a real Android phone, and a browser on another computer than Blender's.
 
 ## Good to know
 

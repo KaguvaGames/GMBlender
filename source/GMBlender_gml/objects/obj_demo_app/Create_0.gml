@@ -9,8 +9,9 @@ global.demo_code = demo_switch("GMBLENDER_CODE");
 if (demo_switch("GMBLENDER_HOST") != "") global.demo_host = demo_switch("GMBLENDER_HOST");
 if (demo_switch("GMBLENDER_TEST") != "") room_goto(rm_test);
 
-// GMBLENDER_SHOTS=1: walks through the pages, saves a picture of each and their frames per second, and ends
-shots = demo_switch("GMBLENDER_SHOTS") != "" ? [[rm_menu, 4, "menu"], [rm_connect, 4, "connect"], [rm_saved, 10, "saved"], [rm_game, 10, "game"], [rm_live, 20, "live"]] : [];
+// GMBLENDER_SHOTS=1: walks through the pages, saves a picture of each and their frames per second, and ends.
+// GMBLENDER_SHOTS=saved: only the saved scene and the little game, which need nothing outside the device
+shots = demo_switch("GMBLENDER_SHOTS") == "saved" ? [[rm_saved, 10, "saved"], [rm_game, 10, "game"]] : (demo_switch("GMBLENDER_SHOTS") != "" ? [[rm_menu, 4, "menu"], [rm_connect, 4, "connect"], [rm_saved, 10, "saved"], [rm_game, 10, "game"], [rm_live, 20, "live"]] : []);
 shot = -1;
 shot_at = 0;
 shot_from = 0;          // when counting began: a second after the page opened

@@ -36,6 +36,7 @@ if (array_length(shots) > 0)
                       + string(array_length(blender_objects())) + " objects";
             if (room == rm_game) shot_log += ", coins " + string(obj_demo_game.won) + ", " + shot_tap;
             if (room == rm_saved || room == rm_game || blender_is_live()) shot_log += ", " + demo_check_upright();
+            if ((room == rm_saved || room == rm_game) && array_length(blender_objects()) < 81) shot_log += ", too few objects: WRONG";     // the sample island has 81
             if (room == rm_live) shot_log += ", " + blender_status_text() + (demo_switch("GMBLENDER_HOST") != "" && !blender_is_live() ? ": WRONG" : "");
             shot_log += "\n";
         }
