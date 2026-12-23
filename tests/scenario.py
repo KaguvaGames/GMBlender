@@ -5,7 +5,7 @@ of it, and both are compared here with Blender's own values and renders.
     blender --background --factory-startup --python tests/scenario.py -- [port] [everywhere] [code]
 
 Then start the demo with GMBLENDER_TEST=1 (GMBLENDER_HOST, GMBLENDER_PORT, GMBLENDER_CODE when it isn't on this computer).
-GMBLENDER_ONLY=test_axes,test_back runs some steps only."""
+GMBLENDER_ONLY=test_axes,test_back runs some steps only. GMBLENDER_WAIT: how long to wait for the game (300 s)."""
 import base64
 import math
 import os
@@ -686,7 +686,7 @@ def main():
         return
     session.listeners.append(heard)
     print("waiting for the game on port", s.link.port, flush=True)
-    if not wait(lambda: any(g.ready for g in s.link.games), 300):
+    if not wait(lambda: any(g.ready for g in s.link.games), float(os.environ.get("GMBLENDER_WAIT", "300"))):
         check("the game connects", False)
         return
     print("connected:", [(g.name, g.platform) for g in s.link.games], flush=True)

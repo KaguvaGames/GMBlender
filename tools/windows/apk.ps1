@@ -1,8 +1,9 @@
-param([switch]$Autotest, [switch]$Walk, [Parameter(Mandatory)][string]$Out, [string]$Android = "D:\Android")
+param([switch]$Autotest, [switch]$Walk, [string]$LiveHost = "10.0.2.2", [string]$Code = "", [Parameter(Mandatory)][string]$Out, [string]$Android = "D:\Android")
 # Builds the demo APK from a COPY of the project (never the repo folder).
 #   powershell -ExecutionPolicy Bypass -File tools\windows\apk.ps1 -Out <folder> [-Autotest] [-Android <folder>]
 # Output: <Out>\gmblender-<demo or autotest>-debugkey-<yyyyMMdd-HHmm>-<commit>.apk, a release build signed with Android's
 # debug key (install it with: adb install -r <apk>). -Autotest: the game connects to Blender on the emulator's host.
+# -Autotest -LiveHost <address> -Code <wrong,right>: Blender on another computer of the network (a real phone).
 # -Walk: no Blender and no network; the saved scene and the little game check themselves and end ("RESULT: passed" in the log).
 # The -Android folder holds jdk17, sdk and gm_user, a copy of GameMaker's user folder (licence + local_settings.json
 # with the jdk / sdk / ndk paths), so the IDE's own settings stay untouched. Runtime 2024.14.4.268.
@@ -34,7 +35,7 @@ if ($Autotest -or $Walk) {
     # the demo starts its test by itself when this file is inside (see demo_switch)
     $kind = $(if ($Walk) { 'walk' } else { 'autotest' })
     New-Item -ItemType Directory -Force "$src\datafiles" | Out-Null
-    [IO.File]::WriteAllText("$src\datafiles\gmblender_test.txt", $(if ($Walk) { "GMBLENDER_SHOTS=saved" } else { "GMBLENDER_TEST=1;GMBLENDER_HOST=10.0.2.2" }))
+    [IO.File]::WriteAllText("$src\datafiles\gmblender_test.txt", $(if ($Walk) { "GMBLENDER_SHOTS=saved" } else { "GMBLENDER_TEST=1;GMBLENDER_HOST=$LiveHost$(if ($Code) { ";GMBLENDER_CODE=$Code" })" }))
     $yyp = "$src\GMBlender.yyp"
     $inc = '{"$GMIncludedFile":"","%Name":"gmblender_test.txt","CopyToMask":-1,"filePath":"datafiles","name":"gmblender_test.txt","resourceType":"GMIncludedFile","resourceVersion":"2.0",},'
     [IO.File]::WriteAllText($yyp, [IO.File]::ReadAllText($yyp).Replace('"IncludedFiles":[', '"IncludedFiles":[' + "`n    " + $inc))

@@ -93,7 +93,7 @@ compared with Blender's own render. All results are from 2026-12-18.
 | Linux (Ubuntu 24.04) | 144 passed, 0 failed | The same across a real network, paired by code. In a VirtualBox machine with the software renderer; never on a Linux computer with a graphics card |
 | Browser (HTML5) | 142 passed, 0 failed | Edge without a window, with smaller loads |
 | Android | 142 passed, 0 failed | Android 15 emulator, with smaller loads |
-| Pixel 9 (Android 17) | 5 checks passed, 0 failed | A real phone, the saved scene only (2026-12-22): the island from `island.glb` + `island.json` and the little game, without Blender. All 81 objects, upright, a tap reaches its spot, 59 fps in 2424 x 1080. The live link from Blender never ran on a real Android phone |
+| Pixel 9 (Android 17) | 144 passed, 0 failed | A real phone, with Blender on a Mac in the same home network, paired by code (a wrong code refused first); smaller loads (2026-12-23). A mesh of 100,352 triangles in 4.0 s, the game's longest frame 26 ms. The saved scene and the little game also alone, without Blender: 5 checks passed, 59 fps in 2424 x 1080 |
 | iPhone 13 | 144 passed, 0 failed | A real phone, with Blender on a Mac in the same home network, paired by code; smaller loads |
 | The add-on in Blender without a window | 153 passed, 0 failed | Windows |
 | The add-on in Blender with a window | 33 passed, 0 failed | Windows, with simulated keys and a real game connected; after the last change again without a game (30 passed, 0 failed). Not on macOS or Linux |
@@ -108,7 +108,7 @@ saved scene, the little game and the live page (this one not connected on Linux 
 Speed on an Apple silicon Mac: a mesh of 1 million triangles (156 MB) is in the game after 3.5 s, and 3000 new objects after 0.2 s. Moving 3000
 objects at once takes Blender 12 ms a step. The game's longest frame was 69 ms.
 
-**Nobody has tried yet:** a person working with it on a real scene, the live link on a real Android phone, and a browser on another computer than Blender's.
+**Nobody has tried yet:** a person working with it on a real scene, and a browser on another computer than Blender's.
 
 ## Good to know
 
