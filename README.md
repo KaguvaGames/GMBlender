@@ -11,6 +11,20 @@ restart. When the level is finished, one button saves it as files that the game 
 
 GMBlender isn't made or endorsed by the Blender Foundation or by YoYo Games.
 
+## When to use it
+
+**A good choice for:**
+
+- Building a 3D level in Blender while the game shows every change at once, without exporting.
+- Using Blender as a level editor: custom properties mark where coins, enemies and starts go.
+- Checking a scene on a real phone while you edit it on the computer.
+
+**Better with something else:**
+
+- Scenes that need shadows or reflections: it draws neither, but GMRender3D can draw the scenes you save with it.
+- Only loading finished models: GMglTF is enough, reads FBX and OBJ too, and needs no add-on in Blender.
+- People who don't use Blender: GMTrenchBroom's editor is made for building rooms and doors.
+
 ## Two parts, two licences
 
 | Part | Folder | Licence |
