@@ -31,7 +31,7 @@ GMBlender isn't made or endorsed by the Blender Foundation or by YoYo Games.
 
 | Part | Folder | Licence |
 |---|---|---|
-| The GameMaker side | `source/` | Free to use, also in games you sell, with the credit line **"Uses GMBlender by Kaguva Games"**: see [LICENSE](LICENSE) |
+| The GameMaker side | `source/` | Free to use, also in games you sell, with the credit line **"Uses GMBlender by Kaguva"**: see [LICENSE](LICENSE) |
 | The Blender add-on, *GMBlender Link* | `blender_addon/` | GNU GPL 3 or later, because it runs inside Blender and uses its Python interface: see [its LICENSE](blender_addon/gmblender_link/LICENSE) |
 
 They are two separate programs. They share no code and only talk over a local connection that
@@ -146,5 +146,5 @@ objects at once takes Blender 12 ms a step. The game's longest frame was 69 ms.
 
 ## Support
 
-GMBlender is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMBlender is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Kaguva Games
+# SPDX-FileCopyrightText: 2026 Kaguva
 """Rigs, poses and animation clips. A clip is sampled: one set of matrices (or shape key values) per frame, so the game
 plays it by looking up numbers. Curves are read without moving Blender's timeline; what constraints and drivers add to a
 pose is only in the live pose and in clips made with the "Bake clips" button (bake)."""

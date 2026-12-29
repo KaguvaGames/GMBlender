@@ -3,11 +3,11 @@ id = "gmblender_link"
 version = "1.0.0"
 name = "GMBlender Link"
 tagline = "See your scene change live in a running GameMaker game"
-maintainer = "Kaguva Games"
+maintainer = "Kaguva"
 type = "add-on"
 blender_version_min = "5.0.0"
 license = ["SPDX-License-Identifier: GPL-3.0-or-later"]
-copyright = ["2026 Kaguva Games"]
+copyright = ["2026 Kaguva"]
 tags = ["Import-Export", "Game Engine"]
 
 [permissions]

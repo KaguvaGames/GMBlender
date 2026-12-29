@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Kaguva Games
+# SPDX-FileCopyrightText: 2026 Kaguva
 """Blender's axes to GameMaker's: the only place where they are converted.
 
 Blender is right-handed with Z up. GameMaker's 3D (matrix_build_lookat with 0, 0, 1 as "up") is left-handed. Mirroring Y

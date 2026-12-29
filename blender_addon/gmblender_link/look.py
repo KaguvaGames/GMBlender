@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Kaguva Games
+# SPDX-FileCopyrightText: 2026 Kaguva
 """Blender's colour management (AgX, Filmic, Standard..., the look, exposure and gamma) as a small table of colours, so that
 the game's picture matches Blender's. The table comes from the colour library and the configuration Blender itself uses.
 

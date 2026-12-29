@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Kaguva Games
+# SPDX-FileCopyrightText: 2026 Kaguva
 """Watches the open file and keeps the server's store up to date. Everything here runs on Blender's main thread, a little at
 a time (pump), except the packing of what it read (pack.py), which has a thread of its own."""
 import collections

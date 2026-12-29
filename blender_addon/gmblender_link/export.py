@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Kaguva Games
+# SPDX-FileCopyrightText: 2026 Kaguva
 """Saves the scene as files a finished game loads without Blender:
 
   <name>.glb    meshes, materials, images, rigs, animations: Blender's own glTF exporter writes it, GMglTF reads it

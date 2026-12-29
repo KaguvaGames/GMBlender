@@ -9,7 +9,7 @@
   "androidPermissions":[],
   "androidProps":false,
   "androidsourcedir":"",
-  "author":"Kaguva Games",
+  "author":"Kaguva",
   "classname":"",
   "copyToTargets":3035426181059969262,
   "description":"",

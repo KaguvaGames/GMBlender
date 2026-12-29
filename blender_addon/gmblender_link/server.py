@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Kaguva Games
+# SPDX-FileCopyrightText: 2026 Kaguva
 """The link's network side: a small WebSocket server and the store of what every game has and lacks.
 
 Nothing here imports bpy: all of it runs on its own threads, and Blender's main thread only calls Link.put(), Link.drop()

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Kaguva Games
+# SPDX-FileCopyrightText: 2026 Kaguva
 """Reads the usual node set-ups of a material as basic PBR values: a Principled BSDF (or Emission, Diffuse) with image
 textures, colour attributes, a normal map, and multiplications by a constant. Anything else is reported in "warn"."""
 

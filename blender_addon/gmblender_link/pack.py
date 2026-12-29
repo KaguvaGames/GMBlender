@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 Kaguva Games
+# SPDX-FileCopyrightText: 2026 Kaguva
 """Turns the raw arrays read from a Blender mesh into GameMaker vertex data. No bpy here: it runs on the packing thread.
 
 Vertex data is a plain triangle list, ready for vertex_create_buffer_from_buffer, in GMglTF's layout:
