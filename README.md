@@ -3,6 +3,8 @@
 Change a model, a material, a light or a camera in Blender, and the running GameMaker game changes at once. No export, no
 restart. When the level is finished, one button saves it as files that the game loads without Blender.
 
+![The same island in Blender and in the running game, after a hill, a new roof and 13 new objects were added in Blender](docs/pictures/both.jpg)
+
 - **Live:** meshes, materials and pictures, lights, cameras, parents, instances, armatures, shape keys, animations, and custom
   properties as game data. Only what changed is sent.
 - **Back to Blender:** what you click in the game is selected in Blender, and the game's camera can follow Blender's 3D view.

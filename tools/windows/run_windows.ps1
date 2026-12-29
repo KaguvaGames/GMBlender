@@ -3,8 +3,8 @@
 #   -Server "<program> <arguments>"   started before the game, stopped after it (its output: server.log)
 #   -Env "A=1;B=2"                    environment of the game and of the server
 param(
-    [Parameter(Mandatory = $true)][string]$Yyp,
-    [Parameter(Mandatory = $true)][string]$Work,
+    [string]$Yyp = "$PSScriptRoot\..\..\source\GMBlender_gml\GMBlender.yyp",
+    [string]$Work = "$env:TEMP\gmblender",
     [string]$Server = '',
     [string]$Env = '',
     [string]$Prefix = 'gmblender_autotest_',

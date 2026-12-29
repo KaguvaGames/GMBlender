@@ -68,6 +68,7 @@ function demo_test_answer(_q)
             }
             return _out;
         case "picture": return demo_test_picture(_q[1], _q[2], _q[3], true);
+        case "film": return demo_test_picture(_q[1], _q[2], "view", true, _q[3]);     // tests/film.py: a big picture of Blender's view, to a file
         case "route":   // the matrices of GameMaker's own cameras, on a surface and on the screen
             var _cam = camera_create(), _sf = surface_create(64, 64);
             camera_set_view_mat(_cam, matrix_build_lookat(0, -5, 0, 0, 0, 0, 0, 0, 1));
@@ -144,7 +145,7 @@ function demo_test_answer(_q)
 
 /// Draws the scene and returns its pixels: base64 of RGBA bytes, the top row first. _from: "" the scene's camera,
 /// "view" Blender's 3D view, or the name of a camera
-function demo_test_picture(_w, _h, _from, _read)
+function demo_test_picture(_w, _h, _from, _read, _file = "")
 {
     static _count = 0;
     var _s = surface_create(_w, _h);
@@ -159,10 +160,11 @@ function demo_test_picture(_w, _h, _from, _read)
     {
         var _b = buffer_create(_w * _h * 4, buffer_fixed, 1);
         buffer_get_surface(_b, _s, 0);
-        _out = buffer_base64_encode(_b, 0, _w * _h * 4);
+        if (_file != "") buffer_save_ext(_b, _file, 0, _w * _h * 4);
+        else _out = buffer_base64_encode(_b, 0, _w * _h * 4);
         buffer_delete(_b);
         _count++;
-        if (os_browser == browser_not_a_browser && os_type != os_android && os_type != os_ios) surface_save(_s, "gmblender_test_" + string(_count) + ".png");
+        if (_file == "" && os_browser == browser_not_a_browser && os_type != os_android && os_type != os_ios) surface_save(_s, "gmblender_test_" + string(_count) + ".png");
     }
     surface_free(_s);
     return _out;

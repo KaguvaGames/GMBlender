@@ -12,6 +12,7 @@ All tests use a Blender you can simply unpack. Give it its own folder with the e
 | `tests/scenario.py` | **Both sides.** A script edits scenes in Blender; the running game says what it has and sends its picture, which is compared with Blender's own render | the runners below |
 | `tools/check_files.py` | That the files we hand out (sample, demo scene, add-on zip) hold no path of the computer they were made on, also inside a packed `.blend` | `python tools/check_files.py` |
 | `tests/window_test.py` | The add-on in a Blender with a window, used with keys: install from the zip, panel, moving, undo and redo, edit mode, selecting, saving, disabling | `blender --factory-startup --enable-event-simulate --python tests/window_test.py -- <zip> <folder for pictures>` |
+| `tests/film.py` | Not a test: films Blender and the game side by side, picture by picture (Windows) | `blender --factory-startup --python tests/film.py -- 47800`, with the demo beside it |
 
 The runners build the demo and start both programs:
 

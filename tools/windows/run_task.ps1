@@ -1,6 +1,6 @@
 # From SSH: runs run_windows.ps1 as a one-time scheduled task in the logged-in desktop session (a game started
 # straight from SSH has no window) and prints its transcript. Same parameters as run_windows.ps1.
-param([string]$Yyp, [string]$Work, [string]$Server = '', [string]$Env = '', [string]$Prefix = 'gmblender_autotest_', [int]$Seconds = 300, [switch]$NoBuild)
+param([string]$Yyp = (Resolve-Path "$PSScriptRoot\..\..\source\GMBlender_gml\GMBlender.yyp").Path, [string]$Work = "$env:TEMP\gmblender", [string]$Server = '', [string]$Env = '', [string]$Prefix = 'gmblender_autotest_', [int]$Seconds = 300, [switch]$NoBuild)
 New-Item -ItemType Directory -Force $Work | Out-Null
 $log = "$Work\task.log"; $done = "$Work\task.done"; $cmd = "$Work\task.cmd"; $wrap = "$Work\task_wrap.ps1"; $task = 'gmx_gmblender'
 Remove-Item $log, $done -ErrorAction SilentlyContinue
