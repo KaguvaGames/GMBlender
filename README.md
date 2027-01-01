@@ -44,7 +44,7 @@ Blender is yours. (This is how we understand the licences, not legal advice.)
 
 1. Make the add-on's zip with `python tools/make_addon.py` (it appears in `output/`), or download it if you were given one.
 2. *Edit > Preferences > Get Extensions*, the arrow at the top right, *Install from Disk...*, and choose the zip.
-3. Open `samples/island.blend` or a scene of yours. In the 3D view press **N**, choose the **GameMaker** tab, then **Start the Link**.
+3. Open `samples/island.blend`, `samples/harbour.blend` or a scene of yours. In the 3D view press **N**, choose the **GameMaker** tab, then **Start the Link**.
 
 **In GameMaker:** open `source/GMBlender_gml/GMBlender.yyp` and run it, or bring these into your project: the scripts
 `GMBlender`, `GMBlender_scene`, `GMBlender_draw` and `GMBlender_files`, the object `obj_gmblender`, the shaders `sh_blender_*`, and the
@@ -87,6 +87,12 @@ blender_load("level", function(_ok, _message) { if (!_ok) show_debug_message(_me
 
 Everything else stays the same: `blender_find`, `blender_play`, `blender_draw`... All functions: [docs/API.md](docs/API.md).
 
+**In the demo:** the live page, the saved scene and a little game (walk, collect, see what happens at the end). A button changes between the
+sample island and **Lantern Harbour**, a larger evening scene with a lighthouse, lamps and boats. Keys, mouse and touch work on all pages. Both
+scenes are made by scripts in `tools/`, so you may take them apart.
+
+![Lantern Harbour: Blender's window on the left, the running game on the right, while a house is being moved](docs/pictures/harbour.jpg)
+
 **Axes:** Blender's (x, y, z) is (x, -y, z) in the game, with Z up.
 
 ## A phone or another computer
@@ -100,12 +106,12 @@ a café's network. Turn the link off in the game you publish: leave `blender_sta
 ## What was really tested
 
 The live test edits scenes with a script in Blender 5.2.5 LTS. The running game answers what it has and sends its picture, which is
-compared with Blender's own render. All results are from 2026-12-18.
+compared with Blender's own render. All results are from 2026-12-18; on Windows and macOS the live test ran again on 2026-12-31, after the harbour was added to the demo.
 
 | Where | Result | What ran |
 |---|---|---|
-| Windows | 142 passed, 0 failed | The live test, Blender on the same PC |
-| macOS (Apple silicon) | 142 passed, 0 failed | The same |
+| Windows | 142 passed, 0 failed | The live test, Blender on the same PC, 2026-12-31 |
+| macOS (Apple silicon) | 142 passed, 0 failed | The same, 2026-12-31 |
 | Linux (Ubuntu 24.04) | 144 passed, 0 failed | The same across a real network, paired by code. In a VirtualBox machine with the software renderer; never on a Linux computer with a graphics card |
 | Browser (HTML5) | 142 passed, 0 failed | Edge without a window, with smaller loads |
 | Android | 142 passed, 0 failed | Android 15 emulator, with smaller loads |
@@ -123,6 +129,9 @@ saved scene, the little game and the live page (this one not connected on Linux 
 
 Speed on an Apple silicon Mac: a mesh of 1 million triangles (156 MB) is in the game after 3.5 s, and 3000 new objects after 0.2 s. Moving 3000
 objects at once takes Blender 12 ms a step. The game's longest frame was 69 ms.
+
+One change with the harbour open, from Blender to the game and its answer back (`tests/delay.py`, Mac mini M1, busy with other work, 2026-12-31): half of them
+within 0.32 s; 95 of 100 within 0.38 s for a moved object, 0.40 s for a material, 0.43 s for a lamp and 0.54 s for a mesh of 24,960 triangles.
 
 **Nobody has tried yet:** a person working with it on a real scene, and a browser on another computer than Blender's.
 

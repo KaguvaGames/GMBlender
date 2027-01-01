@@ -5,7 +5,10 @@ if (!ready)
 }
 var _hero = blender_find("Hero");
 if (_hero == undefined) { ready = false; exit; }
-var _dt = min(delta_time, 100000) / 1000000, _dx = 0, _dy = 0;
+var _dt = film != "" ? 1 / 60 : min(delta_time, 100000) / 1000000, _dx = 0, _dy = 0;
+time += _dt;
+if (won == array_length(coins)) won_for += _dt;
+if (film != "") { demo_film_walk(); __blender().scene.update(_dt); }
 // keys: along the picture
 _dx = (keyboard_check(vk_right) || keyboard_check(ord("D"))) - (keyboard_check(vk_left) || keyboard_check(ord("A")));
 _dy = (keyboard_check(vk_down) || keyboard_check(ord("S"))) - (keyboard_check(vk_up) || keyboard_check(ord("W")));
@@ -20,6 +23,7 @@ var _far = point_distance(0, 0, _dx, _dy), _walk = _far > 0;
 if (_walk)
 {
     var _step = min(blender_property(_hero, "speed", 3) * _dt, going ? _far : infinity);
+    var _ox = px, _oy = py;
     px += _dx / _far * _step;
     py += _dy / _far * _step;
     face -= angle_difference(face, point_direction(0, 0, _dx, _dy)) * min(1, _dt * 12);
@@ -33,14 +37,29 @@ if (_walk)
         var _d = point_distance(_cx, _cy, px, py);
         if (_d < _min && _d > 0) { px = _cx + (px - _cx) / _d * _min; py = _cy + (py - _cy) / _d * _min; }
     }
-    var _edge = point_distance(0, 0, px, py);
-    if (_edge > 14) { px *= 14 / _edge; py *= 14 / _edge; }
+    // the shore: he slides along it
+    if (floor_at(px, py) == undefined)
+    {
+        if (floor_at(px, _oy) != undefined) py = _oy;
+        else if (floor_at(_ox, py) != undefined) px = _ox;
+        else { px = _ox; py = _oy; going = false; }
+    }
+    var _last = trail[array_length(trail) - 1];
+    if (point_distance(_last[0], _last[1], px, py) > 0.08)
+    {
+        array_push(trail, [px, py, pz]);
+        if (array_length(trail) > 160) array_delete(trail, 0, 1);
+    }
 }
-if (_walk != moving)
+var _glad = won > 0 && won == array_length(coins), _clip = _walk ? "walk" : (_glad ? (array_contains(blender_clips(_hero), "dance") ? "dance" : "wave") : "idle");
+if (_glad && !_walk) face -= angle_difference(face, 270) * min(1, _dt * 6);      // to the camera
+if (_clip != playing)
 {
-    moving = _walk;
-    blender_play(_hero, moving ? "walk" : "idle", true, moving ? 1.6 : 1, 0.18);
+    playing = _clip;
+    blender_play(_hero, _clip, true, _walk ? 1.6 : 1, 0.18);
 }
+var _floor = floor_at(px, py);
+if (_floor != undefined) pz += (_floor - pz) * min(1, _dt * 14);
 // the armature's front is Blender's -Y, which is +Y here
 blender_place(_hero, matrix_build(px, py, pz, 0, 0, -face - 90, 1, 1, 1));
 for (var _i = 0; _i < array_length(coins); _i++)
@@ -50,4 +69,6 @@ for (var _i = 0; _i < array_length(coins); _i++)
     _c.got = true;
     score += _c.value;
     won++;
+    _c.place = won;
+    _c.since = time;
 }

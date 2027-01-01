@@ -6,4 +6,4 @@ if (demo_button(_x, _y + 120, 600, 64, "Live: what is open in Blender on this co
 if (demo_button(_x, _y + 196, 600, 64, "Live from another device: address and code")) room_goto(rm_connect);
 if (demo_button(_x, _y + 272, 600, 64, "Little game: properties as game data")) room_goto(rm_game);
 if (demo_button(_x, _y + 348, 600, 64, "The saved scene, without Blender")) room_goto(rm_saved);
-demo_text(_x, _y + 436, "Live: install the add-on in Blender, open samples/island.blend,\npress N in the 3D view, choose GameMaker, then Start the Link.", 1.1, c_ltgray);
+demo_text(_x, _y + 436, "Live: install the add-on in Blender, open samples/harbour.blend or island.blend,\npress N in the 3D view, choose GameMaker, then Start the Link.", 1.1, c_ltgray);

@@ -17,6 +17,8 @@
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
+    {"$GMIncludedFile":"","%Name":"harbour.glb","CopyToMask":-1,"filePath":"datafiles","name":"harbour.glb","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"harbour.json","CopyToMask":-1,"filePath":"datafiles","name":"harbour.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"island.glb","CopyToMask":-1,"filePath":"datafiles","name":"island.glb","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"island.json","CopyToMask":-1,"filePath":"datafiles","name":"island.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
   ],

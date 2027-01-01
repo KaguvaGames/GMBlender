@@ -97,10 +97,15 @@ function demo_aspect()
     return surface_get_width(application_surface) / max(1, surface_get_height(application_surface));
 }
 
-/// What is under a point of the GUI in the 3D picture
+/// What is under a point of the GUI in the 3D picture. The harbour's lamps have a wide glow that is only light: a tap goes
+/// through it, to the ground behind.
 function demo_pick(_x, _y)
 {
-    return blender_pick(_x / display_get_gui_width() * 1000, _y / display_get_gui_height() * 1000, 1000, 1000);
+    var _glows = array_filter(blender_objects("mesh"), function(_o) { return string_starts_with(_o.name, "Glow.") || _o.name == "Beam"; }), _was = [];
+    for (var _i = 0; _i < array_length(_glows); _i++) { _was[_i] = _glows[_i].shown_here; blender_show(_glows[_i], false); }
+    var _hit = blender_pick(_x / display_get_gui_width() * 1000, _y / display_get_gui_height() * 1000, 1000, 1000);
+    for (var _i = 0; _i < array_length(_glows); _i++) blender_show(_glows[_i], _was[_i]);
+    return _hit;
 }
 
 /// Where a point of the world is on the GUI, or undefined
@@ -128,15 +133,18 @@ function demo_check_upright()
     return _hat[1] < _feet[1] ? "upright" : "upside down: WRONG";
 }
 
-/// For a test: taps the ground under a coin that can be seen, and tells how far from it the tap went
+/// For a test: taps the ground under the nearest coin that can be seen, and tells how far from it the tap went
 function demo_check_tap()
 {
     with (obj_demo_game)
     {
         if (!ready) return "no game: WRONG";
+        var _best = infinity, _beside = 0;
         for (var _i = 0; _i < array_length(coins); _i++)
         {
-            var _at = demo_to_gui(coins[_i].x, coins[_i].y, pz);
+            var _way = point_distance(px, py, coins[_i].x, coins[_i].y), _floor = floor_at(coins[_i].x, coins[_i].y);
+            if (_way >= _best || _floor == undefined) continue;
+            var _at = demo_to_gui(coins[_i].x, coins[_i].y, _floor);
             if (_at == undefined || _at[0] < 0 || _at[1] < 0 || _at[0] > display_get_gui_width() || _at[1] > display_get_gui_height()) continue;
             var _hit = demo_pick(_at[0], _at[1]);
             if (_hit == undefined) continue;
@@ -145,8 +153,10 @@ function demo_check_tap()
             goal_x = _hit.x;
             goal_y = _hit.y;
             going = true;
-            return "a tap went " + string_format(_far, 1, 2) + " m beside a coin";
+            _best = _way;
+            _beside = _far;
         }
+        if (_best < infinity) return "a tap went " + string_format(_beside, 1, 2) + " m beside a coin";
     }
     return "no tap reached a coin: WRONG";
 }
@@ -179,4 +189,24 @@ function demo_switch(_name)
         return _at > 0 ? string_copy(_v, 1, _at - 1) : string_trim(_v);
     }
     return environment_get_variable(_name);
+}
+
+/// The other saved scene. Returns true when it was pressed
+function demo_scene_button(_x, _y)
+{
+    if (!demo_button(_x, _y, 190, 56, global.demo_scene == "harbour" ? "The windmill island" : "Lantern Harbour")) return false;
+    global.demo_scene = global.demo_scene == "harbour" ? "island" : "harbour";
+    return true;
+}
+
+/// Everything in the scene that has an animation of its own plays it
+function demo_play_all()
+{
+    var _all = blender_objects();
+    for (var _i = 0; _i < array_length(_all); _i++)
+    {
+        if (_all[_i].name == "Hero") continue;
+        var _clips = blender_clips(_all[_i]);
+        if (array_length(_clips) > 0) blender_play(_all[_i], _clips[0]);
+    }
 }

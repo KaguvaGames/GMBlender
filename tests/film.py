@@ -263,5 +263,6 @@ def main():
     bpy.app.timers.register(tick, first_interval=1.0, persistent=True)
 
 
-C.preferences.view.show_splash = False
-main()
+if __name__ == "__main__":
+    C.preferences.view.show_splash = False
+    main()

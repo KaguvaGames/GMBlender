@@ -68,7 +68,7 @@ function demo_test_answer(_q)
             }
             return _out;
         case "picture": return demo_test_picture(_q[1], _q[2], _q[3], true);
-        case "film": return demo_test_picture(_q[1], _q[2], "view", true, _q[3]);     // tests/film.py: a big picture of Blender's view, to a file
+        case "film": return demo_test_picture(_q[1], _q[2], "view", true, _q[3], array_length(_q) > 4 ? _q[4] : 1, array_length(_q) > 5 ? _q[5] : "");     // tests/film.py, tests/promo.py: a big picture of Blender's view, to a file
         case "route":   // the matrices of GameMaker's own cameras, on a surface and on the screen
             var _cam = camera_create(), _sf = surface_create(64, 64);
             camera_set_view_mat(_cam, matrix_build_lookat(0, -5, 0, 0, 0, 0, 0, 0, 1));
@@ -144,17 +144,38 @@ function demo_test_answer(_q)
 }
 
 /// Draws the scene and returns its pixels: base64 of RGBA bytes, the top row first. _from: "" the scene's camera,
-/// "view" Blender's 3D view, or the name of a camera
-function demo_test_picture(_w, _h, _from, _read, _file = "")
+/// "view" Blender's 3D view, or the name of a camera. _more: so many times higher than Blender's view; _ring: draws a ring around this object
+function demo_test_picture(_w, _h, _from, _read, _file = "", _more = 1, _ring = "")
 {
     static _count = 0;
     var _s = surface_create(_w, _h);
     surface_set_target(_s);
     blender_clear();
+    var _view = __blender().scene.view;
+    if (_view != undefined) _view.tall *= _more;
     if (_from == "view") blender_view_apply(_w / _h); else blender_camera_apply(_from == "" ? undefined : blender_find(_from), _w / _h);
     blender_draw();
+    if (_view != undefined) _view.tall /= _more;
+    var _marked = _ring == "" ? undefined : blender_find(_ring), _at = undefined;
+    if (_marked != undefined)
+    {
+        var _b = blender_box(_marked);
+        _at = blender_to_screen((_b[0] + _b[3]) / 2, (_b[1] + _b[4]) / 2, (_b[2] + _b[5]) / 2, _w, _h);
+    }
     matrix_set(matrix_world, matrix_build_identity());
     surface_reset_target();
+    if (_at != undefined)
+    {
+        // what was clicked, as the demo's live page shows it
+        surface_set_target(_s);
+        gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_zero, bm_one);
+        draw_set_circle_precision(64);
+        draw_set_colour(make_colour_rgb(255, 160, 60));
+        for (var _i = 0; _i < 9; _i++) draw_circle(_at[0], _at[1], _w * 0.022 + _i, true);
+        draw_set_colour(c_white);
+        gpu_set_blendmode(bm_normal);
+        surface_reset_target();
+    }
     var _out = 0;
     if (_read)
     {
@@ -168,4 +189,61 @@ function demo_test_picture(_w, _h, _from, _read, _file = "")
     }
     surface_free(_s);
     return _out;
+}
+
+/// The film of the little game (GMBLENDER_PLAY=<how many pictures>:<every how many>): called by obj_demo_game. The hero walks from
+/// lantern to lantern along the way below, with the game's own rules
+function demo_film_walk()
+{
+    static _way = [[0.9, -9.4], [0.55, -7.2], [2.75, -7.65], [2.0, -6.2], [2.3, -3.6], [1.6, -1.2], [-0.4, -0.7], [-1.5, -2.0], [-1.6, -3.9], [-0.7, -5.3], [0.6, -5.5]];
+    with (obj_demo_game)
+    {
+        if (going && point_distance(px, py, goal_x, goal_y) > 0.45) return;
+        if (film_at >= array_length(_way)) return;
+        goal_x = _way[film_at][0];
+        goal_y = -_way[film_at][1];
+        film_at++;
+        going = true;
+    }
+}
+
+function demo_film_draw()
+{
+    static _eye = undefined, _to = undefined, _big = -1, _small = -1;
+    with (obj_demo_game)
+    {
+        if (!ready) return;
+        var _set = string_split(film, ":"), _rise = clamp((won_for - 0.2) / 2.6, 0, 1), _go = clamp(time / 7, 0, 1);
+        _rise = _rise * _rise * (3 - 2 * _rise);
+        _go = _go * _go * (3 - 2 * _go);
+        // the camera: close behind him on the pier, wider in the village, and up when the lanterns rise
+        var _wish = [lerp(px, 0.6, 0.35) + lerp(1.5, 0.5, _go), py + lerp(4.2, 7.0, _go) + 2.9 * _rise, pz + lerp(1.7, 3.1, _go) - 0.7 * _rise], _aim = [lerp(px, 0.4, 0.3 + 0.6 * _rise), py - 1.6 - 1.4 * _rise, pz + lerp(1.35, 1.5, _go) + 2.35 * _rise];
+        if (_eye == undefined) { _eye = _wish; _to = _aim; }
+        for (var _i = 0; _i < 3; _i++) { _eye[_i] += (_wish[_i] - _eye[_i]) * 0.045; _to[_i] += (_aim[_i] - _to[_i]) * 0.05; }
+        if (film_frame mod real(_set[1]) == 0)
+        {
+            if (!surface_exists(_big)) { _big = surface_create(3840, 2160); _small = surface_create(1920, 1080); }
+            surface_set_target(_big);
+            blender_clear();
+            blender_matrices_apply(matrix_build_lookat(_eye[0], _eye[1], _eye[2], _to[0], _to[1], _to[2], 0, 0, 1), matrix_build_projection_perspective_fov(46, 1920 / 1080, 0.1, 400));
+            blender_draw();
+            draw_coins();
+            matrix_set(matrix_world, matrix_build_identity());
+            surface_reset_target();
+            surface_set_target(_small);
+            gpu_set_tex_filter(true);
+            gpu_set_blendenable(false);
+            draw_surface_stretched(_big, 0, 0, 1920, 1080);
+            gpu_set_blendenable(true);
+            gpu_set_tex_filter(false);
+            surface_reset_target();
+            var _b = buffer_create(1920 * 1080 * 4, buffer_fixed, 1);
+            buffer_get_surface(_b, _small, 0);
+            buffer_save(_b, "gmblender_play/" + string_replace_all(string_format(film_frame, 5, 0), " ", "0") + ".raw");
+            buffer_delete(_b);
+            draw_surface_stretched(_small, 0, 0, surface_get_width(application_surface), surface_get_height(application_surface));
+        }
+        film_frame++;
+        if (film_frame >= real(_set[0])) game_end();
+    }
 }

@@ -13,6 +13,8 @@ All tests use a Blender you can simply unpack. Give it its own folder with the e
 | `tools/check_files.py` | That the files we hand out (sample, demo scene, add-on zip) hold no path of the computer they were made on, also inside a packed `.blend` | `python tools/check_files.py` |
 | `tests/window_test.py` | The add-on in a Blender with a window, used with keys: install from the zip, panel, moving, undo and redo, edit mode, selecting, saving, disabling | `blender --factory-startup --enable-event-simulate --python tests/window_test.py -- <zip> <folder for pictures>` |
 | `tests/film.py` | Not a test: films Blender and the game side by side, picture by picture (Windows) | `blender --factory-startup --python tests/film.py -- 47800`, with the demo beside it |
+| `tests/promo.py` | Not a test: films Lantern Harbour in Blender beside the running game, one clip for each thing the live link does (move, paint, light, shape, animate, add, look). Tried on a Mac only | `GMBLENDER_CLIP=move blender --factory-startup -p 0 0 825 928 --python tests/promo.py -- 47800`, with the demo beside it |
+| `tests/play.sh` | Not a test: films the little game with the saved harbour, without Blender (Mac) | `bash tests/play.sh <game.ios> <film.mp4>` |
 
 The runners build the demo and start both programs:
 
@@ -43,6 +45,8 @@ Not tried on a Linux computer with a real graphics card.
 The live test draws into a surface of its own, so it can't see a page that sets its camera wrongly. `GMBLENDER_SHOTS=1` walks through the
 demo's pages, saves a picture of each (`gmblender_shot_*.png`) and writes `gmblender_shot_log.txt`: frames per second, whether the hero's red hat
 is where it should be in the picture and above his feet, and whether a tap reaches the ground it points at. `RESULT: FAILED` when one is wrong.
+`GMBLENDER_SHOTS=saved` walks only through the pages that need no Blender: passed on Windows and macOS on 2026-12-31. It found that the glow
+around the harbour's lamps caught the taps; the demo now lets a tap go through it.
 With `GMBLENDER_HOST` (and `GMBLENDER_CODE`) the live page waits up to 2 minutes for Blender on another device. Look at the pictures too.
 
 On an iPhone the first connection asks for the local network, and somebody has to tap Allow. Deleting the app can make it ask again.
